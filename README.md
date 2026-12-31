@@ -2,6 +2,13 @@
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `agent-guard-windows.exe`（Windows）/ `agent-guard-macos` / `agent-guard-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 **The gatekeeper at the install door for AI agent skills and MCP servers.**
 
 Skills and MCP servers are Markdown, scripts and JSON — which means one can quietly instruct your agent to read browser cookies, pipe `curl` into a shell, demand your API key, or start a privileged Docker container with your whole home directory mounted. `agent-guard` checks *before* you install: it scans `SKILL.md`, bundled scripts and MCP configs (`mcp.json`, Claude-style `settings.json`, TOML/YAML), translates every declared/inferred permission into plain language, scores the risk 0–100, gives an **ALLOW / ALLOW WITH RESTRICTIONS / BLOCK** verdict, and prints a concrete disable/restrict checklist. Zero dependencies, and it never executes the code it scans. Secret values found in configs are redacted from the report — only key names are shown.

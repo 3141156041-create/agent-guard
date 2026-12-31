@@ -2,6 +2,13 @@
 
 [简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `agent-guard-windows.exe`（Windows）/ `agent-guard-macos` / `agent-guard-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 **AI 技能 / MCP 安装前的门卫：先体检，再放行。**
 
 技能和 MCP 服务本质是 Markdown、脚本和 JSON——所以它可能悄悄让你的智能体读取浏览器 cookie、把 `curl` 管道进 shell、索要你的 API 密钥，或以特权容器挂载整个主目录。`agent-guard` 在安装**之前**体检：扫描 `SKILL.md`、附带脚本与 MCP 配置（`mcp.json`、Claude 风格 `settings.json`、TOML/YAML），把声明/推断出的每个权限翻译成人话，给出 0–100 安全分与**放行 / 限制后安装 / 拦截**裁决，并列出可照做的禁用清单。零第三方依赖，绝不运行被扫描的代码；配置里的密钥值会在报告中脱敏，只显示键名。
@@ -12,6 +19,17 @@
 - **权限翻译成人话**——解析 `allowed-tools`、`mcpServers`（command/args/env/url/headers）与 `permissions.allow`：`Bash(*)` → "能不受限制地运行任意终端命令"，`env GITHUB_TOKEN` → "会拿到你的 GitHub 令牌，泄露等于交出账号"。声明与推断的能力分开标注。
 - **风险评分与裁决**——0–100 分 + A–F 等级；有严重项直接拦截，有高/中风险或低于 85 分先限制再装。
 - **禁用清单**——按严重程度排序、可照做的动作：删除该条目、禁用不受限终端、路径收紧到项目内、不要传该令牌、锁定包版本、关闭遥测/自动更新、恢复人工确认、改用 HTTPS、放进沙箱。
+
+
+## 用哪个？agent-guard 和 auditor 分工
+
+| | **agent-guard 安全门卫**（本仓库） | [agent-skill-auditor](https://github.com/3141156041-create/agent-skill-auditor) |
+|---|---|---|
+| 角色 | **门卫**：安装前决定放行/限制/拦截 | **体检报告**：细查危险行为 |
+| 适合 | 技能**和MCP**、权限说人话、禁用清单 | 技能审查、CI、SARIF、在线版 |
+| 输出 | 0–100分+裁决+要关什么 | 问题清单+严重程度+修复建议 |
+
+两个配合用：先过门卫，再看审计细报。👉 [agent-skill-auditor](https://github.com/3141156041-create/agent-skill-auditor)
 
 ## 安装
 
