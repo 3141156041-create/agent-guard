@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-2140ad62-9c609c98
 """Detection rules for dangerous instructions in skills / MCP configs.
 
 Independent implementation inspired by the same problem space as

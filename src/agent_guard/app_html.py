@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-2140ad62-9c609c98
 """Clean minimal window page: auto-detect + one-click check.
 
 White, quiet, lots of whitespace: light sidebar, hairline

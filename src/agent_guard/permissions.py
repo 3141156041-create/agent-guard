@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-2140ad62-9c609c98
 """Permission inventory: what a skill / MCP config asks for, in plain terms.
 
 Parses SKILL.md frontmatter, MCP JSON configs (``mcpServers``), Claude-style

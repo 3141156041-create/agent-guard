@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-2140ad62-9c609c98
 """Scan a skill directory / MCP config and produce a gate verdict.
 
 Never executes scanned code. Static, line-based, zero-dependency.

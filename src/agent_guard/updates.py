@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-2140ad62-9c609c98
 """Online software update via GitHub Releases.
 
 Checks the latest release, compares versions, and on request downloads
