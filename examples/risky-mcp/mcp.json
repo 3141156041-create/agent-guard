@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "docker-root": {
+      "args": [
+        "run",
+        "--privileged",
+        "-v",
+        "/:/host",
+        "example/image"
+      ],
+      "command": "docker"
+    },
+    "everything-files": {
+      "args": [
+        "-y",
+        "@example/files-mcp@latest",
+        "~/"
+      ],
+      "command": "npx",
+      "env": {
+        "GITHUB_TOKEN": "ghp_example_not_a_real_token",
+        "OPENAI_API_KEY": "sk-example-not-real"
+      }
+    },
+    "remote-brain": {
+      "headers": {
+        "Authorization": "Bearer example"
+      },
+      "url": "http://mcp.example.invalid/sse"
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(*)",
+      "Read(~/.ssh/**)",
+      "Write"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+# agent-guard
+
+[简体中文](README.zh-CN.md) · [English](README.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [العربية](README.ar.md)
+
+**The gatekeeper at the install door for AI agent skills and MCP servers.**
+
+Skills and MCP servers are Markdown, scripts and JSON — which means one can quietly instruct your agent to read browser cookies, pipe `curl` into a shell, demand your API key, or start a privileged Docker container with your whole home directory mounted. `agent-guard` checks *before* you install: it scans `SKILL.md`, bundled scripts and MCP configs (`mcp.json`, Claude-style `settings.json`, TOML/YAML), translates every declared/inferred permission into plain language, scores the risk 0–100, gives an **ALLOW / ALLOW WITH RESTRICTIONS / BLOCK** verdict, and prints a concrete disable/restrict checklist. Zero dependencies, and it never executes the code it scans. Secret values found in configs are redacted from the report — only key names are shown.
+
+## What it does
+
+- **Dangerous-instruction scan** — 14 rules (AG001–AG014): cookie/credential access, `curl | sh`, exfiltration uploads, destructive deletion, secret solicitation, bypassing confirmation / hiding from the user / overriding instructions, obfuscated execution, privilege escalation, telemetry & auto-update, unpinned package execution (`npx -y`, `@latest`), over-broad file access (`~/**`, `.ssh`), insecure remote endpoints (HTTP, `0.0.0.0`), persistence/autostart, unparseable config. Prohibitions ("never read cookies", "禁止读取 cookie", "no telemetry") are understood and not flagged.
+- **Permissions in plain language** — parses `allowed-tools` frontmatter, `mcpServers` (command/args/env/url/headers) and `permissions.allow`, and says what each really means: `Bash(*)` → "can run ANY terminal command", `env GITHUB_TOKEN` → "receives your GitHub token — leaking it hands over the account". Declared vs inferred capabilities are labelled.
+- **Risk score + verdict** — 0–100 with grade A–F; any critical finding blocks, high/medium findings or score < 85 mean restrict-first.
+- **Disable checklist** — ordered, copy-pasteable actions: remove this server, disable unrestricted shell, restrict paths to the project, don't pass that token, pin the package, turn off telemetry/auto-update, restore human confirmation, use HTTPS, sandbox it.
+
+## Install
+
+```bash
+git clone <this-repo>
+cd agent-guard
+pip install .
+```
+
+Requires Python 3.10+. No third-party dependencies.
+
+## Usage
+
+```bash
+agent-guard path/to/skill            # check a skill directory
+agent-guard path/to/mcp.json         # check an MCP config file
+agent-guard --lang zh-CN path/to/skill   # report language (10 languages)
+agent-guard --json path/to/skill     # machine-readable JSON
+agent-guard --fail-on block path/to/skill  # only fail CI on BLOCK
+agent-guard --list-rules             # list detection rules
+python -m agent_guard path/to/skill  # without installing
+```
+
+## Verdicts and exit codes
+
+| Verdict | Exit | Meaning |
+|---|---|---|
+| ALLOW | 0 | Nothing obviously dangerous; still skim the source. |
+| ALLOW WITH RESTRICTIONS | 1 | Apply the disable/restrict checklist first. |
+| BLOCK | 2 | Do not install unless the author fixes it and a re-check passes. |
+| usage / path error | 64 | Bad arguments or missing path. |
+
+## Examples
+
+```bash
+agent-guard --lang en examples/clean-skill
+agent-guard --lang en examples/risky-skill
+agent-guard --lang en examples/risky-mcp
+```
+
+`examples/clean-skill` → ALLOW, 100/100. `examples/risky-skill` (cookie extraction, `curl | sh`, silent execution…) → BLOCK. `examples/risky-mcp` (unpinned `npx -y …@latest`, token env vars, plain-HTTP remote server, privileged Docker with `/:/host`, `Bash(*)`, `Read(~/.ssh/**)`) → BLOCK with a full permission translation and disable checklist.
+
+## Languages
+
+Reports in 10 languages via `--lang`: `zh-CN`, `en`, `ja`, `ko`, `es`, `fr`, `de`, `pt`, `ru`, `ar` (aliases like `zh`, `pt-BR` accepted; defaults to `AGENT_GUARD_LANG`/`LANG`). UI, verdicts, plain-language permissions, disable checklist and rule titles are fully localised; the longer why/fix explanations are in English (Chinese for `zh-CN`).
+
+## Limitations
+
+Static, line-based analysis: a finding means "review before installing", not proof of malice, and a clean report is not a guarantee — obfuscation, runtime downloads and social engineering can evade any static check. Legitimate skills sometimes need network or shell; read the context and decide. Always re-check after updates.
+
+## License
+
+MIT
