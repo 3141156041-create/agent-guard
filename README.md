@@ -13,6 +13,17 @@ Skills and MCP servers are Markdown, scripts and JSON — which means one can qu
 - **Risk score + verdict** — 0–100 with grade A–F; any critical finding blocks, high/medium findings or score < 85 mean restrict-first.
 - **Disable checklist** — ordered, copy-pasteable actions: remove this server, disable unrestricted shell, restrict paths to the project, don't pass that token, pin the package, turn off telemetry/auto-update, restore human confirmation, use HTTPS, sandbox it.
 
+
+## Which tool do I need? agent-guard vs auditor
+
+| | **agent-guard** (this repo) | [agent-skill-auditor](https://github.com/3141156041-create/agent-skill-auditor) |
+|---|---|---|
+| Role | The **gatekeeper**: allow / restrict / block before install | The **health report**: detailed dangerous-pattern findings |
+| Best for | Skills **and MCP servers**, permission plain-talk, disable checklist | Skill auditing, CI, SARIF, online checker |
+| Output | 0–100 score + verdict + what to turn off | Findings with severity + fix |
+
+Use both: pass the gatekeeper first, then read the auditor's detailed report. 👉 [agent-skill-auditor](https://github.com/3141156041-create/agent-skill-auditor)
+
 ## Install
 
 ```bash
