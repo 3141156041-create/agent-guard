@@ -33,6 +33,20 @@ Skills and MCP servers are Markdown, scripts and JSON — which means one can qu
 
 Use both: pass the gatekeeper first, then read the auditor's detailed report. 👉 [agent-skill-auditor](https://github.com/3141156041-create/agent-skill-auditor)
 
+## Window app & online updates
+
+Double-clicking the downloaded program (no arguments) opens a clean,
+minimal window: it auto-detects skill/MCP locations already on this
+computer (common agent folders, read-only), lists what it found, and
+checks everything in one click — or enter any path manually. Light
+and dark mode follow the system. On open it also checks GitHub
+Releases; if a newer version exists, a banner offers one-click
+download of the package for this system into Downloads (offline never
+blocks opening). The sidebar can re-check manually. From the terminal:
+`agent-guard update` checks, `agent-guard update --download` also downloads.
+`--tk` opens the older simple window; `--self-test` runs a headless
+smoke test. With other arguments the original CLI is unchanged.
+
 ## Install
 
 ```bash

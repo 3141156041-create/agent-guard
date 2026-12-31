@@ -70,6 +70,35 @@ def render(report: Report, lang: str) -> str:
     return "\n".join(lines)
 
 
+
+def _run_update(lang, as_json=False, download=False):
+    """`update` command: check GitHub Releases; optionally download."""
+    from . import updates
+    info = updates.check_software_update()
+    if download and info["asset"]:
+        try:
+            info["downloaded_to"] = updates.download_update(info["asset"])
+        except Exception as exc:
+            info["error"] = str(exc)
+    if as_json:
+        print(json.dumps(info, ensure_ascii=False, indent=2))
+    elif info["error"] and not info["latest"]:
+        print(f"update check failed (offline?): {info['error']}")
+    elif info["update"]:
+        print(f"new version {info['latest']} available "
+              f"(current {info['current']}): {info['url']}")
+        if info.get("downloaded_to"):
+            print(f"downloaded to {info['downloaded_to']}")
+        elif download:
+            print("no package for this system in the release; "
+                  "open the release page above")
+        else:
+            print("run with --download to fetch the package for "
+                  "this system into Downloads")
+    else:
+        print(f"already up to date ({info['current']})")
+    return 0
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="agent-guard",
@@ -90,11 +119,18 @@ def main(argv: list[str] | None = None) -> int:
                              "the verdict: 0 allow, 1 restrict, 2 block)")
     parser.add_argument("--list-rules", action="store_true",
                         help="list detection rules and exit")
+    parser.add_argument("--update", action="store_true",
+                        help="check GitHub Releases for a new version")
+    parser.add_argument("--download", action="store_true",
+                        help="with update: download the new package into Downloads")
     parser.add_argument("--version", action="version",
                         version=f"agent-guard {__version__}")
     args = parser.parse_args(argv)
     lang = normalize_lang(args.lang) if args.lang else _default_lang()
 
+    if args.update or args.path == "update":
+        return _run_update(lang, as_json=args.json,
+                           download=args.download)
     if args.list_rules:
         print(t("rules_title", lang))
         for rule in RULES:

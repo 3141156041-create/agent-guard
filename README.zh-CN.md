@@ -33,6 +33,16 @@
 
 两个配合用：先过门卫，再看审计细报。👉 [agent-skill-auditor](https://github.com/3141156041-create/agent-skill-auditor)
 
+## 窗口版与在线更新
+
+双击下载的程序（无参数）打开简约窗口：自动检测本机已有的技能 / MCP
+位置（常见智能体目录，只读），列出发现项，一键体检全部，也可手动
+填任意路径。深色模式跟随系统。打开时还会检查 GitHub Releases，有
+新版时顶部横幅可一键下载对应系统安装包到「下载」文件夹（离线不影响
+打开），侧边栏也可手动检查。命令行：`agent-guard update` 检查，
+`agent-guard update --download` 同时下载。`--tk` 打开旧版简单窗口，
+`--self-test` 无界面冒烟测试；带其他参数仍是原命令行。
+
 ## 安装
 
 ```bash
