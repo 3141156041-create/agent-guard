@@ -32,7 +32,7 @@ try:
 except ImportError:  # pragma: no cover - depends on package
     _detect_lang = None
 
-TITLE = "Agent Guard"
+TITLE = "AI安全门卫"
 APP_KIND = "guard"
 DEFAULT_LANG = "zh-CN"
 

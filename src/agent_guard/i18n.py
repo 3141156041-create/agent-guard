@@ -37,6 +37,27 @@ def normalize_lang(value: str | None) -> str:
     return _ALIASES.get(tag.split("-")[0], "en")
 
 
+#: App display name per language, in LANGS order (brand name shown in
+#: the window title / sidebar; switches with the UI language).
+APP_NAMES = (
+    'AI安全门卫',
+    'AI Safety Gatekeeper',
+    'AI安全門番',
+    'AI 안전 문지기',
+    'Portero de seguridad IA',
+    'Gardien de sécurité IA',
+    'KI-Sicherheitstorwächter',
+    'Porteiro de segurança IA',
+    'ИИ-сторож безопасности',
+    'حارس أمان الذكاء الاصطناعي',
+)
+
+
+def app_name(lang: str | None = None) -> str:
+    """Display name of the app in *lang* (unknown -> fallback language)."""
+    return APP_NAMES[LANGS.index(normalize_lang(lang))]
+
+
 # Each tuple is in LANGS order: zh-CN, en, ja, ko, es, fr, de, pt, ru, ar.
 _UI: dict[str, tuple[str, ...]] = {
     "title": (

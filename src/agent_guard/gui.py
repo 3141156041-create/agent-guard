@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .cli import main as _cli_main
 
-TITLE = 'agent-guard · AI 安全门卫'
+TITLE = "AI安全门卫"
 SUBTITLE = '安装 AI 技能/MCP 前先体检：选技能文件夹、SKILL.md 或 MCP 配置文件，点开始体检。'
 FIELDS = [{'key': 'path', 'label': '技能/配置文件', 'kind': 'path_any'}]
 ACTIONS = [('scan', '🛡️ 开始体检', False), ('rules', '查看检测规则', False)]  # (id, 按钮文字, 是否需确认)

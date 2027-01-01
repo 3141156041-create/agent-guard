@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-guard"
-version = "0.2.3"
+version = "0.2.4"
 description = "Pre-install gatekeeper for AI agent skills and MCP servers: dangerous-instruction scan, plain-language permissions, risk score and disable checklist in 10 languages"
 readme = "README.md"
 requires-python = ">=3.10"
